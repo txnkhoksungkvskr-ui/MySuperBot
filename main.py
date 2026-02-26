@@ -1,4 +1,5 @@
 import discord
+import os
 from discord.ext import commands
 import random
 import asyncio
@@ -12,7 +13,7 @@ def home(): return "GimiSun V.Final Online!"
 def run(): app.run(host='0.0.0.0', port=8080)
 def keep_alive(): Thread(target=run).start()
 
-TOKEN = 'MTQ3NTEwMDkwMjI5NjY0OTg2Mg.GYbBXX.spXieDoRk9-Z2vizGAg01mProTwc82X_a_syug'
+TOKEN = os.environ.get('DISCORD_TOKEN')
 bot = commands.Bot(command_prefix='!', intents=discord.Intents.all())
 
 user_data = {}
